@@ -45,7 +45,7 @@ import { branches, contact, serviceCategories } from '../data/site';
     </div>
     <div class="branch-rows">
       {branches.map((branch, index) => (
-        <a href={`/branches/${branch.slug}#staff`}>
+        <a href={`/branches/${branch.slug}`}>
           <span class="number">0{index + 1}</span>
           <LocaleText as="strong" ka={branch.area.ka} en={branch.area.en} />
           <LocaleText as="span" class="address" ka={branch.address.ka} en={branch.address.en} />
