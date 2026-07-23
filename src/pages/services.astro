@@ -1,16 +1,16 @@
 ---
 import LocaleText from '../components/LocaleText.astro';
 import Layout from '../layouts/Layout.astro';
-import { contact, serviceCategories } from '../data/site';
+import { serviceCategories } from '../data/site';
 ---
 
 <Layout title="პროცედურები — DMS Beauty Center" description="DMS Beauty Center-ის პროცედურები და მომსახურებები.">
   <header class="page-intro">
     <p class="eyebrow">DMS — <LocaleText ka="პროცედურები" en="Services" /></p>
-    <LocaleText as="h1" ka="მოვლა თავიდან ბოლომდე." en="Care from head to toe." />
+    <LocaleText as="h1" ka="პროცედურები და ფასები" en="Services and prices" />
     <div class="intro-line">
       <p>01—{String(serviceCategories.length).padStart(2, '0')}</p>
-      <LocaleText as="p" ka="პროცედურების ზუსტი ჩამონათვალი და დეტალები განახლდება სალონის მიერ მოწოდებული ინფორმაციით." en="The exact service list and details will be updated with information supplied by the salon." />
+      <LocaleText as="p" ka="აირჩიეთ კატეგორია და ნახეთ მომსახურების აღწერა და ფასი." en="Choose a category to see service details and pricing." />
     </div>
   </header>
 
@@ -40,9 +40,7 @@ import { contact, serviceCategories } from '../data/site';
                   {service.status === 'coming' && <LocaleText as="span" class="coming-label" ka="მალე" en="Coming soon" />}
                 </div>
                 <LocaleText as="p" ka={service.description.ka} en={service.description.en} />
-                <a href={contact.facebook} target="_blank" rel="noreferrer">
-                  <LocaleText ka="ფასისთვის მოგვწერეთ" en="Ask about pricing" /> ↗
-                </a>
+                <strong class="service-price">{service.price}</strong>
               </article>
             ))}
           </div>
@@ -51,13 +49,6 @@ import { contact, serviceCategories } from '../data/site';
     </div>
   </div>
 
-  <section class="contact-band">
-    <LocaleText as="h2" ka="დაგეხმარებით სწორი პროცედურის შერჩევაში." en="We can help you choose the right treatment." />
-    <div class="actions">
-      <a class="button" href={contact.phoneHref}><LocaleText ka="დარეკვა" en="Call" /></a>
-      <a class="button outline" href={contact.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>
-    </div>
-  </section>
 </Layout>
 
 <style>
@@ -124,7 +115,7 @@ import { contact, serviceCategories } from '../data/site';
 
   .service-list article {
     display: grid;
-    grid-template-columns: 1.1fr 1fr 180px;
+    grid-template-columns: 1.05fr 1fr 100px;
     gap: 35px;
     padding: 30px 0;
     border-bottom: 1px solid var(--line);
@@ -145,16 +136,11 @@ import { contact, serviceCategories } from '../data/site';
     font-size: 13px;
   }
 
-  .service-list a {
+  .service-price {
     text-align: right;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .service-list a:hover {
-    color: var(--magenta);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
   }
 
   .coming-label {
@@ -182,7 +168,7 @@ import { contact, serviceCategories } from '../data/site';
       grid-template-columns: 1fr 1fr;
     }
 
-    .service-list a {
+    .service-price {
       grid-column: 2;
       text-align: left;
     }
@@ -194,7 +180,7 @@ import { contact, serviceCategories } from '../data/site';
       gap: 14px;
     }
 
-    .service-list a {
+    .service-price {
       grid-column: 1;
     }
   }

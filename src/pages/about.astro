@@ -1,14 +1,14 @@
 ---
 import LocaleText from '../components/LocaleText.astro';
 import Layout from '../layouts/Layout.astro';
-import { branches, contact } from '../data/site';
+import { contact } from '../data/site';
 ---
 
 <Layout title="ჩვენ შესახებ — DMS Beauty Center" description="DMS Beauty Center — Do My Style. ჩვენი ისტორია და ოთხი ფილიალი თბილისში.">
   <header class="about-hero">
     <div class="about-title">
       <p class="eyebrow">DMS — DO MY STYLE</p>
-      <LocaleText as="h1" ka="ჩვენი საქმე თქვენი სტილია." en="Your style is our work." />
+      <h1>DMS Beauty Center</h1>
     </div>
     <figure>
       <img src="/images/storefront.png" alt="DMS Beauty Center" />
@@ -18,19 +18,8 @@ import { branches, contact } from '../data/site';
   <section class="about-copy">
     <p class="section-index">01 — <LocaleText ka="ჩვენ შესახებ" en="About us" /></p>
     <div>
-      <LocaleText as="h2" ka="DMS აერთიანებს ოთხ ფილიალს და სილამაზის სხვადასხვა მიმართულების სპეციალისტებს." en="DMS brings together four branches and specialists across different areas of beauty care." />
-      <LocaleText as="p" ka="ბრენდის ისტორია, გუნდის მიდგომა და დამატებითი ინფორმაცია აქ განთავსდება მას შემდეგ, რაც საბოლოო ტექსტს სალონი მოგვაწვდის." en="The brand story, team approach and further information will be added here when the salon provides the final copy." />
-    </div>
-  </section>
-
-  <section class="about-numbers">
-    <div>
-      <strong>{branches.length}</strong>
-      <LocaleText as="span" ka="ფილიალი თბილისში" en="branches in Tbilisi" />
-    </div>
-    <div>
-      <strong>DMS</strong>
-      <span>Do My Style</span>
+      <LocaleText as="h2" ka="თმის, ფრჩხილის, სახისა და სხეულის მოვლა ერთ სივრცეში." en="Hair, nails, face and body care in one place." />
+      <LocaleText as="p" ka="DMS თბილისში მუშაობს და აერთიანებს სხვადასხვა მიმართულების სპეციალისტებს. ფილიალის გვერდზე შეგიძლიათ ნახოთ გუნდი და მათი მომსახურებები." en="DMS operates in Tbilisi with specialists across several areas of beauty care. Visit a branch page to see its team and services." />
     </div>
   </section>
 
@@ -47,7 +36,7 @@ import { branches, contact } from '../data/site';
 <style>
   .about-hero {
     display: grid;
-    min-height: calc(100vh - 78px);
+    min-height: 620px;
     grid-template-columns: 0.9fr 1.1fr;
   }
 
@@ -61,12 +50,12 @@ import { branches, contact } from '../data/site';
   .about-title h1 {
     max-width: 750px;
     margin: 35px 0 0;
-    font-size: clamp(70px, 9vw, 145px);
+    font-size: clamp(56px, 7vw, 100px);
     letter-spacing: -0.045em;
   }
 
   .about-hero figure {
-    min-height: 650px;
+    min-height: 620px;
     margin: 0;
   }
 
@@ -82,13 +71,13 @@ import { branches, contact } from '../data/site';
     margin: 0 auto;
     grid-template-columns: 0.3fr 1fr;
     gap: 60px;
-    padding: 130px 0;
+    padding: 88px 0;
   }
 
   .about-copy h2 {
     max-width: 1000px;
     margin: 0 0 40px;
-    font-size: clamp(46px, 6vw, 86px);
+    font-size: clamp(40px, 5vw, 66px);
   }
 
   .about-copy div p {
@@ -96,50 +85,16 @@ import { branches, contact } from '../data/site';
     color: var(--muted);
   }
 
-  .about-numbers {
-    display: grid;
-    width: var(--page);
-    margin: 0 auto;
-    grid-template-columns: 1fr 1fr;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .about-numbers div {
-    display: flex;
-    min-height: 300px;
-    padding: 45px;
-    justify-content: space-between;
-    flex-direction: column;
-  }
-
-  .about-numbers div:first-child {
-    border-right: 1px solid var(--line);
-  }
-
-  .about-numbers strong {
-    font-family: var(--serif);
-    font-size: clamp(90px, 13vw, 190px);
-    font-weight: 400;
-    line-height: 0.7;
-  }
-
-  .about-numbers span {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
   .about-social {
     width: var(--page);
     margin: 0 auto;
-    padding: 130px 0;
+    padding: 88px 0;
   }
 
   .about-social h2 {
     max-width: 950px;
     margin: 0 0 45px;
-    font-size: clamp(48px, 6vw, 86px);
+    font-size: clamp(40px, 5vw, 66px);
   }
 
   .about-social div {
@@ -184,13 +139,5 @@ import { branches, contact } from '../data/site';
       padding: 80px 0;
     }
 
-    .about-numbers {
-      grid-template-columns: 1fr;
-    }
-
-    .about-numbers div:first-child {
-      border-right: 0;
-      border-bottom: 1px solid var(--line);
-    }
   }
 </style>

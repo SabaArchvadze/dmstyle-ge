@@ -30,15 +30,14 @@ const nav = [
     <meta property="og:image" content="/images/dms-logo.png" />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="/images/dms-logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+Georgian:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <title>{title}</title>
     <script is:inline>
       (() => {
         const saved = localStorage.getItem('dms-language');
         document.documentElement.dataset.language = saved === 'en' ? 'en' : 'ka';
         document.documentElement.lang = saved === 'en' ? 'en' : 'ka';
+        const savedTheme = localStorage.getItem('dms-theme');
+        document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       })();
     </script>
   </head>
@@ -60,9 +59,18 @@ const nav = [
           </a>
         ))}
         <a class="mobile-contact" href="#contact"><LocaleText ka="კონტაქტი" en="Contact" /></a>
+        <div class="mobile-language" aria-label="Language">
+          <button type="button" data-set-language="ka" aria-pressed="true">KA</button>
+          <span>/</span>
+          <button type="button" data-set-language="en" aria-pressed="false">EN</button>
+        </div>
       </nav>
 
       <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <span class="theme-light" aria-hidden="true">☼</span>
+          <span class="theme-dark" aria-hidden="true">☾</span>
+        </button>
         <div class="language-switch" aria-label="Language">
           <button type="button" data-set-language="ka" aria-pressed="true">KA</button>
           <span>/</span>
@@ -81,6 +89,10 @@ const nav = [
         </a>
         <a href={contact.facebook} target="_blank" rel="noreferrer">
           <LocaleText ka="მოგვწერეთ Facebook-ზე" en="Message us on Facebook" />
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href={contact.instagram} target="_blank" rel="noreferrer">
+          <LocaleText ka="მოგვწერეთ Instagram-ზე" en="Message us on Instagram" />
           <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -135,6 +147,13 @@ const nav = [
       setLanguage(root.dataset.language === 'en' ? 'en' : 'ka');
       languageButtons.forEach((button) => {
         button.addEventListener('click', () => setLanguage(button.dataset.setLanguage === 'en' ? 'en' : 'ka'));
+      });
+
+      const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      themeButton?.addEventListener('click', () => {
+        const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        localStorage.setItem('dms-theme', theme);
       });
 
       const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');

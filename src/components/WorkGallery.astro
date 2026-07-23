@@ -1,0 +1,259 @@
+---
+import LocaleText from './LocaleText.astro';
+import { workAlbums } from '../data/site';
+---
+
+<section class="work-gallery">
+  <div class="gallery-heading">
+    <div>
+      <p class="eyebrow"><LocaleText ka="ნამუშევრები" en="Our work" /></p>
+      <LocaleText as="h2" ka="ნახეთ კატეგორიების მიხედვით" en="Browse by category" />
+    </div>
+    <LocaleText as="p" ka="აირჩიეთ ალბომი და გადაახვიეთ ნამუშევრები." en="Choose an album and scroll through the work." />
+  </div>
+
+  <div class="album-strip">
+    {workAlbums.map((album, index) => (
+      <button class="album-card" type="button" data-album-open={index}>
+        <span class="album-image">
+          <img src="/images/storefront.png" alt="" style={`object-position:${album.imagePosition}`} loading="lazy" />
+        </span>
+        <span class="album-info">
+          <LocaleText as="strong" ka={album.title.ka} en={album.title.en} />
+          <small>{album.count} <LocaleText ka="ნამუშევარი" en="works" /></small>
+        </span>
+      </button>
+    ))}
+  </div>
+
+  <dialog class="album-dialog">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow"><LocaleText ka="ნამუშევრები" en="Our work" /></p>
+        <h3 data-album-title></h3>
+      </div>
+      <button type="button" data-album-close aria-label="Close">×</button>
+    </div>
+    <div class="album-photos" data-album-photos></div>
+  </dialog>
+</section>
+
+<script define:vars={{ albums: workAlbums }}>
+  const dialog = document.querySelector('.album-dialog');
+  const title = dialog?.querySelector('[data-album-title]');
+  const photos = dialog?.querySelector('[data-album-photos]');
+
+  document.querySelectorAll('[data-album-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const index = Number(button.getAttribute('data-album-open'));
+      const album = albums[index];
+      const language = document.documentElement.dataset.language === 'en' ? 'en' : 'ka';
+      if (title) title.textContent = album.title[language];
+      if (photos) {
+        photos.innerHTML = Array.from({ length: 6 }, (_, photoIndex) => `
+          <figure>
+            <img src="/images/storefront.png" alt="" style="object-position:${album.imagePosition}" />
+            <figcaption>${String(photoIndex + 1).padStart(2, '0')} / 06</figcaption>
+          </figure>
+        `).join('');
+      }
+      dialog?.showModal();
+    });
+  });
+
+  dialog?.querySelector('[data-album-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  .work-gallery {
+    width: var(--page);
+    margin: 0 auto;
+    padding: 92px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .gallery-heading {
+    display: grid;
+    grid-template-columns: 1fr 0.45fr;
+    gap: 50px;
+    align-items: end;
+    margin-bottom: 42px;
+  }
+
+  .gallery-heading h2 {
+    max-width: 760px;
+    margin: 0;
+    font-size: clamp(42px, 5vw, 68px);
+  }
+
+  .gallery-heading > p {
+    max-width: 380px;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .album-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .album-card {
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  .album-image {
+    display: block;
+    aspect-ratio: 0.82;
+    overflow: hidden;
+    background: var(--soft);
+  }
+
+  .album-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.72) contrast(1.04);
+    transition: transform 350ms ease, filter 350ms ease;
+  }
+
+  .album-card:nth-child(2n) img {
+    filter: grayscale(0.7) contrast(1.1);
+  }
+
+  .album-card:hover img {
+    transform: scale(1.025);
+    filter: none;
+  }
+
+  .album-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .album-info strong {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .album-info small {
+    color: var(--muted);
+    font-size: 9px;
+  }
+
+  .album-dialog {
+    width: min(1180px, calc(100vw - 32px));
+    max-height: min(860px, calc(100vh - 32px));
+    padding: 0;
+    border: 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .album-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.76);
+  }
+
+  .dialog-head {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: flex;
+    min-height: 94px;
+    padding: 20px 24px;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .dialog-head p {
+    margin-bottom: 8px;
+  }
+
+  .dialog-head h3 {
+    margin: 0;
+    font-size: 30px;
+  }
+
+  .dialog-head button {
+    width: 44px;
+    height: 44px;
+    font-size: 30px;
+    font-weight: 300;
+  }
+
+  .album-photos {
+    display: grid;
+    grid-auto-columns: min(72vw, 520px);
+    grid-auto-flow: column;
+    gap: 10px;
+    padding: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .album-photos :global(figure) {
+    position: relative;
+    height: min(690px, calc(100vh - 160px));
+    margin: 0;
+    scroll-snap-align: start;
+  }
+
+  .album-photos :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .album-photos :global(figcaption) {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    padding: 5px 8px;
+    background: #111;
+    color: #fff;
+    font-size: 9px;
+  }
+
+  @media (max-width: 900px) {
+    .album-strip {
+      display: flex;
+      margin-right: -16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    .album-card {
+      min-width: 230px;
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .work-gallery {
+      padding: 64px 0;
+    }
+
+    .gallery-heading {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .album-card {
+      min-width: 72vw;
+    }
+
+    .album-photos {
+      grid-auto-columns: calc(100vw - 52px);
+    }
+  }
+</style>
