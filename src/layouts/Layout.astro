@@ -1,0 +1,175 @@
+---
+import LocaleText from '../components/LocaleText.astro';
+import { branches, contact } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const nav = [
+  { href: '/', ka: 'მთავარი', en: 'Home' },
+  { href: '/branches', ka: 'ფილიალები', en: 'Branches' },
+  { href: '/services', ka: 'პროცედურები', en: 'Services' },
+  { href: '/about', ka: 'ჩვენ შესახებ', en: 'About' },
+];
+---
+
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/dms-logo.png" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/images/dms-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+Georgian:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('dms-language');
+        document.documentElement.dataset.language = saved === 'en' ? 'en' : 'ka';
+        document.documentElement.lang = saved === 'en' ? 'en' : 'ka';
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="DMS Beauty Center">
+        <img src="/images/dms-logo.png" alt="" />
+        <span>DMS <small>BEAUTY CENTER</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <LocaleText ka="მენიუ" en="Menu" />
+      </button>
+
+      <nav id="site-navigation" class="site-navigation" aria-label="Primary navigation">
+        {nav.map((item) => (
+          <a href={item.href} class:list={{ active: item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href) }}>
+            <LocaleText ka={item.ka} en={item.en} />
+          </a>
+        ))}
+        <a class="mobile-contact" href="#contact"><LocaleText ka="კონტაქტი" en="Contact" /></a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="language-switch" aria-label="Language">
+          <button type="button" data-set-language="ka" aria-pressed="true">KA</button>
+          <span>/</span>
+          <button type="button" data-set-language="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="book-button" type="button" aria-expanded="false" aria-controls="booking-panel">
+          <LocaleText ka="დაჯავშნა" en="Book" />
+        </button>
+      </div>
+
+      <div id="booking-panel" class="booking-panel" hidden>
+        <p class="eyebrow"><LocaleText ka="დაგვიკავშირდით" en="Contact us" /></p>
+        <a href={contact.phoneHref}>
+          <LocaleText ka="დარეკვა" en="Call" />
+          <span>{contact.phoneDisplay}</span>
+        </a>
+        <a href={contact.facebook} target="_blank" rel="noreferrer">
+          <LocaleText ka="მოგვწერეთ Facebook-ზე" en="Message us on Facebook" />
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="footer-heading">
+        <p class="eyebrow"><LocaleText ka="კონტაქტი" en="Contact" /></p>
+        <LocaleText as="h2" ka="დაგვირეკეთ ან მოგვწერეთ" en="Call or message us" />
+      </div>
+      <div class="footer-grid">
+        <div>
+          <p class="footer-label"><LocaleText ka="დაჯავშნა" en="Bookings" /></p>
+          <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </div>
+        <div>
+          <p class="footer-label"><LocaleText ka="ფილიალები" en="Branches" /></p>
+          {branches.map((branch) => (
+            <a href={`/branches/${branch.slug}`}><LocaleText ka={branch.address.ka} en={branch.address.en} /></a>
+          ))}
+        </div>
+        <div>
+          <p class="footer-label"><LocaleText ka="სოციალური ქსელები" en="Social" /></p>
+          <a href={contact.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>
+          <a href={contact.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© {new Date().getFullYear()} DMS Beauty Center</span>
+        <span>Do My Style</span>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const languageButtons = document.querySelectorAll<HTMLButtonElement>('[data-set-language]');
+
+      const setLanguage = (language: 'ka' | 'en') => {
+        root.dataset.language = language;
+        root.lang = language;
+        localStorage.setItem('dms-language', language);
+        languageButtons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.setLanguage === language));
+        });
+      };
+
+      setLanguage(root.dataset.language === 'en' ? 'en' : 'ka');
+      languageButtons.forEach((button) => {
+        button.addEventListener('click', () => setLanguage(button.dataset.setLanguage === 'en' ? 'en' : 'ka'));
+      });
+
+      const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const navigation = document.querySelector<HTMLElement>('.site-navigation');
+
+      menuButton?.addEventListener('click', () => {
+        const open = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!open));
+        navigation?.classList.toggle('open', !open);
+      });
+
+      const bookButton = document.querySelector<HTMLButtonElement>('.book-button');
+      const bookingPanel = document.querySelector<HTMLElement>('.booking-panel');
+
+      const closeBooking = () => {
+        if (!bookButton || !bookingPanel) return;
+        bookButton.setAttribute('aria-expanded', 'false');
+        bookingPanel.hidden = true;
+      };
+
+      bookButton?.addEventListener('click', () => {
+        if (!bookingPanel) return;
+        const open = bookButton.getAttribute('aria-expanded') === 'true';
+        bookButton.setAttribute('aria-expanded', String(!open));
+        bookingPanel.hidden = open;
+      });
+
+      document.addEventListener('click', (event) => {
+        const target = event.target as Node;
+        if (!bookingPanel?.contains(target) && !bookButton?.contains(target)) closeBooking();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeBooking();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,365 @@
+---
+import BranchExplorer from '../components/BranchExplorer.astro';
+import LocaleText from '../components/LocaleText.astro';
+import Layout from '../layouts/Layout.astro';
+import { contact, serviceCategories } from '../data/site';
+---
+
+<Layout title="DMS Beauty Center — თბილისი" description="DMS Beauty Center — ოთხი ფილიალი თბილისში. გაიცანით ჩვენი გუნდი და პროცედურები.">
+  <section class="home-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">DMS — DO MY STYLE</p>
+      <LocaleText as="h1" ka="სილამაზე, რომელიც შენ გგავს." en="Beauty that feels like you." />
+      <LocaleText
+        as="p"
+        class="hero-description"
+        ka="ოთხი ფილიალი თბილისში. პროფესიონალების გუნდი და მრავალფეროვანი მომსახურება."
+        en="Four branches in Tbilisi. A team of professionals and a full range of beauty services."
+      />
+      <div class="hero-actions">
+        <a class="button" href="#book"><LocaleText ka="დაჯავშნა" en="Book now" /></a>
+        <a class="text-link" href="/branches"><LocaleText ka="ფილიალები" en="Branches" /> <span>→</span></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-mark">
+        <img src="/images/dms-logo.png" alt="DMS" />
+      </div>
+      <figure>
+        <img src="/images/storefront.png" alt="DMS Beauty Center storefront" />
+      </figure>
+      <div class="hero-word">STYLE</div>
+    </div>
+  </section>
+
+  <section class="brand-line">
+    <p class="section-index">01 — DMS</p>
+    <LocaleText as="p" ka="ჩვენთვის თითოეული შედეგი ინდივიდუალურია — ზუსტად ისეთი, როგორიც თქვენ გსურთ." en="Every result is personal — made to suit you and the way you want to look." />
+  </section>
+
+  <section class="home-section">
+    <div class="section-heading">
+      <div>
+        <p class="section-index">02 — <LocaleText ka="ფილიალები" en="Branches" /></p>
+        <LocaleText as="h2" ka="ოთხი მისამართი თბილისში" en="Four locations in Tbilisi" />
+      </div>
+      <a class="text-link" href="/branches"><LocaleText ka="ყველა ფილიალი" en="All branches" /> →</a>
+    </div>
+    <BranchExplorer showStaff={false} />
+  </section>
+
+  <section class="services-preview">
+    <div class="section-heading light">
+      <div>
+        <p class="section-index">03 — <LocaleText ka="პროცედურები" en="Services" /></p>
+        <LocaleText as="h2" ka="რას ვაკეთებთ" en="What we do" />
+      </div>
+      <a class="text-link" href="/services"><LocaleText ka="სრული ჩამონათვალი" en="View all" /> →</a>
+    </div>
+    <div class="services-preview-list">
+      {serviceCategories.map((category, index) => (
+        <a href={`/services#${category.id}`}>
+          <span>0{index + 1}</span>
+          <LocaleText as="h3" ka={category.title.ka} en={category.title.en} />
+          <span>↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="book" class="home-book">
+    <div>
+      <p class="section-index">04 — <LocaleText ka="დაჯავშნა" en="Bookings" /></p>
+      <LocaleText as="h2" ka="თქვენთვის მოსახერხებელი გზით" en="Choose the easiest way to reach us" />
+    </div>
+    <div class="home-book-actions">
+      <a href={contact.phoneHref}>
+        <span><LocaleText ka="დარეკვა" en="Call" /></span>
+        <strong>{contact.phoneDisplay}</strong>
+      </a>
+      <a href={contact.facebook} target="_blank" rel="noreferrer">
+        <span><LocaleText ka="მოწერა" en="Message" /></span>
+        <strong>Facebook ↗</strong>
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .home-hero {
+    display: grid;
+    min-height: calc(100vh - 78px);
+    grid-template-columns: minmax(420px, 0.8fr) 1.2fr;
+  }
+
+  .hero-copy {
+    display: flex;
+    padding: clamp(50px, 6vw, 100px) clamp(30px, 6vw, 100px);
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero-copy h1 {
+    max-width: 700px;
+    margin: 40px 0 35px;
+    font-size: clamp(70px, 8vw, 136px);
+    letter-spacing: -0.045em;
+  }
+
+  .hero-description {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    display: flex;
+    margin-top: 30px;
+    align-items: center;
+    gap: 34px;
+  }
+
+  .hero-visual {
+    position: relative;
+    display: grid;
+    min-height: 650px;
+    grid-template-columns: 0.42fr 0.58fr;
+    overflow: hidden;
+    background: #ebe9e7;
+  }
+
+  .hero-visual::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 42%;
+    width: 1px;
+    background: rgba(0, 0, 0, 0.16);
+    content: "";
+  }
+
+  .hero-mark {
+    display: grid;
+    padding: 12%;
+    place-items: center;
+    background: var(--paper);
+  }
+
+  .hero-mark img {
+    width: min(330px, 85%);
+    mix-blend-mode: multiply;
+  }
+
+  .hero-visual figure {
+    min-height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .hero-visual figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-word {
+    position: absolute;
+    right: 28px;
+    bottom: 14px;
+    color: var(--paper);
+    font-family: var(--serif);
+    font-size: clamp(58px, 8vw, 130px);
+    line-height: 0.8;
+    mix-blend-mode: difference;
+  }
+
+  .brand-line {
+    display: grid;
+    width: var(--page);
+    margin: 0 auto;
+    grid-template-columns: 0.35fr 1fr;
+    gap: 40px;
+    padding: 90px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand-line > p:last-child {
+    max-width: 1000px;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 62px);
+    line-height: 1.12;
+  }
+
+  .home-section {
+    padding: 130px 0;
+  }
+
+  .section-heading {
+    display: flex;
+    width: var(--page);
+    margin: 0 auto 55px;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+  }
+
+  .section-heading h2 {
+    max-width: 800px;
+    margin: 0;
+    font-size: clamp(54px, 6vw, 90px);
+  }
+
+  .services-preview {
+    padding: 120px 0;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .section-heading.light .text-link {
+    border-color: #777;
+  }
+
+  .services-preview-list {
+    width: var(--page);
+    margin: 0 auto;
+    border-top: 1px solid #494949;
+  }
+
+  .services-preview-list a {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid #494949;
+    transition: color 180ms ease, padding 180ms ease;
+  }
+
+  .services-preview-list a:hover {
+    padding-left: 14px;
+    color: #ff309e;
+  }
+
+  .services-preview-list h3 {
+    margin: 0;
+    font-size: clamp(32px, 4vw, 58px);
+  }
+
+  .services-preview-list > a > span {
+    font-size: 11px;
+  }
+
+  .home-book {
+    display: grid;
+    width: var(--page);
+    margin: 0 auto;
+    grid-template-columns: 1fr 0.75fr;
+    gap: 80px;
+    padding: 130px 0;
+  }
+
+  .home-book h2 {
+    max-width: 800px;
+    margin: 0;
+    font-size: clamp(50px, 6vw, 90px);
+  }
+
+  .home-book-actions {
+    align-self: end;
+    border-top: 1px solid var(--ink);
+  }
+
+  .home-book-actions a {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .home-book-actions span {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .home-book-actions a:hover strong {
+    color: var(--magenta);
+  }
+
+  @media (max-width: 900px) {
+    .home-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-copy {
+      min-height: 620px;
+    }
+
+    .hero-visual {
+      min-height: 650px;
+    }
+
+    .brand-line {
+      grid-template-columns: 1fr;
+    }
+
+    .home-book {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .home-hero {
+      min-height: auto;
+    }
+
+    .hero-copy {
+      min-height: 560px;
+      padding: 60px 24px;
+    }
+
+    .hero-copy h1 {
+      font-size: 66px;
+    }
+
+    .hero-actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .hero-visual {
+      min-height: 510px;
+      grid-template-columns: 1fr;
+      grid-template-rows: 0.46fr 0.54fr;
+    }
+
+    .hero-visual::after {
+      display: none;
+    }
+
+    .hero-mark img {
+      width: 150px;
+    }
+
+    .brand-line,
+    .home-section,
+    .services-preview,
+    .home-book {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .services-preview-list a {
+      grid-template-columns: 46px 1fr auto;
+    }
+  }
+</style>

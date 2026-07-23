@@ -1,0 +1,451 @@
+---
+import LocaleText from './LocaleText.astro';
+import { branches, contact } from '../data/site';
+
+interface Props {
+  showStaff?: boolean;
+  selectedSlug?: string;
+}
+
+const { showStaff = true, selectedSlug = branches[0].slug } = Astro.props;
+const initialIndex = Math.max(0, branches.findIndex((branch) => branch.slug === selectedSlug));
+---
+
+<section class="branch-explorer" data-branch-explorer data-active-index={initialIndex}>
+  <div class="branch-tabs" role="tablist" aria-label="Branches">
+    {branches.map((branch, index) => (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={index === initialIndex ? 'true' : 'false'}
+        aria-controls={`branch-panel-${index}`}
+        id={`branch-tab-${index}`}
+        data-branch-tab={index}
+      >
+        <span class="branch-number">0{index + 1}</span>
+        <LocaleText ka={branch.area.ka} en={branch.area.en} />
+        <small><LocaleText ka={branch.address.ka} en={branch.address.en} /></small>
+      </button>
+    ))}
+  </div>
+
+  <div class="branch-panels">
+    {branches.map((branch, index) => (
+      <article
+        class="branch-panel"
+        id={`branch-panel-${index}`}
+        role="tabpanel"
+        aria-labelledby={`branch-tab-${index}`}
+        hidden={index !== initialIndex}
+        data-branch-panel={index}
+      >
+        <div class="branch-copy">
+          <p class="eyebrow">DMS — 0{index + 1}</p>
+          <LocaleText as="h2" ka={branch.area.ka} en={branch.area.en} />
+          <LocaleText as="p" class="branch-address" ka={branch.address.ka} en={branch.address.en} />
+          <LocaleText as="p" class="branch-description" ka={branch.description.ka} en={branch.description.en} />
+          <LocaleText as="p" class="branch-hours" ka={branch.hours.ka} en={branch.hours.en} />
+          <div class="branch-actions">
+            <a class="button" href={`/branches/${branch.slug}`}><LocaleText ka="ფილიალის ნახვა" en="View branch" /></a>
+            <a class="text-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.address.en)}`} target="_blank" rel="noreferrer">
+              <LocaleText ka="მარშრუტი" en="Directions" /> ↗
+            </a>
+          </div>
+        </div>
+        <figure class="branch-image">
+          <img src={branch.image} alt="" loading={index === initialIndex ? 'eager' : 'lazy'} />
+          <figcaption><LocaleText ka="ფოტო დროებითია" en="Temporary image" /></figcaption>
+        </figure>
+      </article>
+    ))}
+  </div>
+
+  {showStaff && (
+    <div class="staff-panels">
+      {branches.map((branch, branchIndex) => (
+        <section class="staff-panel" data-staff-panel={branchIndex} hidden={branchIndex !== initialIndex}>
+          <div class="staff-heading">
+            <div>
+              <p class="eyebrow"><LocaleText ka="გაიცანით გუნდი" en="Meet the team" /></p>
+              <LocaleText as="h2" ka={`${branch.area.ka} — თანამშრომლები`} en={`${branch.area.en} — Staff`} />
+            </div>
+            <p><LocaleText ka="სახელები, ფოტოები და გამოცდილება ჩანაცვლდება სალონის მიერ მოწოდებული ინფორმაციით." en="Names, photos and experience will be replaced with information supplied by the salon." /></p>
+          </div>
+          <div class="staff-list">
+            {branch.staff.map((member, index) => (
+              <article class="staff-member">
+                <div class="staff-photo"><span>0{index + 1}</span></div>
+                <div class="staff-main">
+                  <LocaleText as="h3" ka={member.name.ka} en={member.name.en} />
+                  <LocaleText as="p" class="staff-role" ka={member.role.ka} en={member.role.en} />
+                </div>
+                <div class="staff-details">
+                  <LocaleText as="p" ka={member.experience.ka} en={member.experience.en} />
+                  <LocaleText as="p" ka={member.bio.ka} en={member.bio.en} />
+                  <p class="staff-services">
+                    {member.services.map((service) => <LocaleText ka={service.ka} en={service.en} />)}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+      <div class="staff-contact">
+        <a class="button" href={contact.phoneHref}><LocaleText ka="დარეკვა" en="Call" /></a>
+        <a class="button outline" href={contact.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>
+      </div>
+    </div>
+  )}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-branch-explorer]').forEach((explorer) => {
+    const tabs = explorer.querySelectorAll<HTMLButtonElement>('[data-branch-tab]');
+    const panels = explorer.querySelectorAll<HTMLElement>('[data-branch-panel]');
+    const staffPanels = explorer.querySelectorAll<HTMLElement>('[data-staff-panel]');
+
+    const selectBranch = (index: number) => {
+      explorer.dataset.activeIndex = String(index);
+      tabs.forEach((tab, tabIndex) => tab.setAttribute('aria-selected', String(tabIndex === index)));
+      panels.forEach((panel, panelIndex) => panel.hidden = panelIndex !== index);
+      staffPanels.forEach((panel, panelIndex) => panel.hidden = panelIndex !== index);
+    };
+
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => selectBranch(index)));
+  });
+</script>
+
+<style>
+  .branch-explorer {
+    width: var(--page);
+    margin: 0 auto;
+  }
+
+  .branch-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .branch-tabs button {
+    position: relative;
+    min-height: 130px;
+    padding: 24px;
+    border-right: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .branch-tabs button:last-child {
+    border-right: 0;
+  }
+
+  .branch-tabs button::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+    background: var(--magenta);
+    content: "";
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  .branch-tabs button[aria-selected="true"]::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .branch-tabs button > :global(span:not(.branch-number)) {
+    display: block;
+    margin: 16px 0 4px;
+    font-family: var(--serif);
+    font-size: 25px;
+    line-height: 1;
+  }
+
+  .branch-tabs small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .branch-number {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .branch-panel {
+    display: grid;
+    min-height: 590px;
+    grid-template-columns: minmax(340px, 0.85fr) 1.15fr;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .branch-panel[hidden],
+  .staff-panel[hidden] {
+    display: none;
+  }
+
+  .branch-copy {
+    display: flex;
+    padding: clamp(45px, 6vw, 90px);
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .branch-copy h2 {
+    margin: auto 0 20px;
+    font-size: clamp(58px, 7vw, 108px);
+  }
+
+  .branch-address {
+    font-size: 16px;
+  }
+
+  .branch-description,
+  .branch-hours {
+    max-width: 480px;
+    color: #aaa6a4;
+  }
+
+  .branch-hours {
+    padding-top: 14px;
+    border-top: 1px solid #3b3b3b;
+    font-size: 12px;
+  }
+
+  .branch-actions {
+    display: flex;
+    margin-top: 26px;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .branch-copy .button {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .branch-copy .text-link {
+    border-color: #777;
+  }
+
+  .branch-image {
+    position: relative;
+    min-height: 590px;
+    margin: 0;
+    overflow: hidden;
+    background: #d8d4d1;
+  }
+
+  .branch-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85);
+  }
+
+  .branch-image figcaption {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    padding: 5px 8px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #ccc;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .staff-panels {
+    padding-top: 120px;
+  }
+
+  .staff-heading {
+    display: grid;
+    grid-template-columns: 1.5fr 0.6fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 54px;
+  }
+
+  .staff-heading h2 {
+    max-width: 850px;
+    margin: 0;
+    font-size: clamp(48px, 6vw, 84px);
+  }
+
+  .staff-heading > p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .staff-member {
+    display: grid;
+    grid-template-columns: 150px 0.8fr 1.2fr;
+    gap: clamp(24px, 4vw, 70px);
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .staff-member:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .staff-photo {
+    display: grid;
+    aspect-ratio: 1 / 1.18;
+    place-items: center;
+    background: var(--soft);
+    color: #aaa5a2;
+    font-family: var(--serif);
+    font-size: 30px;
+  }
+
+  .staff-main h3 {
+    margin: 8px 0 14px;
+    font-size: 38px;
+  }
+
+  .staff-role {
+    color: var(--magenta);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .staff-details {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .staff-services {
+    display: flex;
+    gap: 22px;
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .staff-services :global(span) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .staff-contact {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 30px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .branch-panel:not([hidden]),
+    .staff-panel:not([hidden]) {
+      animation: branch-in 350ms ease both;
+    }
+
+    @keyframes branch-in {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+    }
+  }
+
+  @media (max-width: 900px) {
+    .branch-tabs {
+      display: flex;
+      overflow-x: auto;
+    }
+
+    .branch-tabs button {
+      min-width: 230px;
+    }
+
+    .branch-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .branch-copy {
+      min-height: 480px;
+    }
+
+    .branch-image {
+      min-height: 380px;
+    }
+
+    .staff-heading {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .staff-member {
+      grid-template-columns: 110px 1fr;
+    }
+
+    .staff-details {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .branch-tabs {
+      margin-right: -16px;
+      margin-left: -16px;
+      padding-left: 16px;
+    }
+
+    .branch-tabs button {
+      min-width: 200px;
+      min-height: 112px;
+      padding: 18px;
+    }
+
+    .branch-copy {
+      min-height: 480px;
+      padding: 38px 24px;
+    }
+
+    .branch-actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .branch-image {
+      min-height: 270px;
+    }
+
+    .staff-panels {
+      padding-top: 80px;
+    }
+
+    .staff-member {
+      grid-template-columns: 80px 1fr;
+      gap: 18px;
+    }
+
+    .staff-main h3 {
+      font-size: 30px;
+    }
+
+    .staff-details {
+      grid-column: 1 / -1;
+    }
+
+    .staff-contact {
+      flex-direction: column;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import BranchExplorer from '../../components/BranchExplorer.astro';
+import LocaleText from '../../components/LocaleText.astro';
+import Layout from '../../layouts/Layout.astro';
+import { contact } from '../../data/site';
+---
+
+<Layout title="ფილიალები — DMS Beauty Center" description="DMS Beauty Center-ის ოთხი ფილიალი თბილისში და მათი თანამშრომლები.">
+  <header class="page-intro">
+    <p class="eyebrow">DMS — <LocaleText ka="თბილისი" en="Tbilisi" /></p>
+    <LocaleText as="h1" ka="ოთხი ფილიალი. ერთი ხარისხი." en="Four branches. One standard." />
+    <div class="intro-line">
+      <p>01—04</p>
+      <LocaleText as="p" ka="აირჩიეთ ფილიალი, ნახეთ მისამართი და გაიცანით გუნდი, რომელიც იქ დაგხვდებათ." en="Choose a branch, check the address and meet the team working there." />
+    </div>
+  </header>
+
+  <BranchExplorer />
+
+  <section class="contact-band">
+    <LocaleText as="h2" ka="არ იცით რომელი ფილიალი აირჩიოთ?" en="Not sure which branch to choose?" />
+    <div class="actions">
+      <a class="button" href={contact.phoneHref}><LocaleText ka="დაგვირეკეთ" en="Call us" /></a>
+      <a class="button outline" href={contact.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>
+    </div>
+  </section>
+</Layout>

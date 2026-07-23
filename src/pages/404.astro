@@ -1,0 +1,29 @@
+---
+import LocaleText from '../components/LocaleText.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="გვერდი ვერ მოიძებნა — DMS" description="გვერდი ვერ მოიძებნა.">
+  <section class="not-found">
+    <p class="eyebrow">404 — DMS</p>
+    <LocaleText as="h1" ka="გვერდი ვერ მოიძებნა." en="Page not found." />
+    <a class="button" href="/"><LocaleText ka="მთავარ გვერდზე დაბრუნება" en="Back to home" /></a>
+  </section>
+</Layout>
+
+<style>
+  .not-found {
+    display: flex;
+    width: var(--page);
+    min-height: 70vh;
+    margin: 0 auto;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .not-found h1 {
+    margin: 25px 0 45px;
+    font-size: clamp(64px, 10vw, 150px);
+  }
+</style>

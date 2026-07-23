@@ -1,0 +1,201 @@
+---
+import LocaleText from '../components/LocaleText.astro';
+import Layout from '../layouts/Layout.astro';
+import { contact, serviceCategories } from '../data/site';
+---
+
+<Layout title="პროცედურები — DMS Beauty Center" description="DMS Beauty Center-ის პროცედურები და მომსახურებები.">
+  <header class="page-intro">
+    <p class="eyebrow">DMS — <LocaleText ka="პროცედურები" en="Services" /></p>
+    <LocaleText as="h1" ka="მოვლა თავიდან ბოლომდე." en="Care from head to toe." />
+    <div class="intro-line">
+      <p>01—{String(serviceCategories.length).padStart(2, '0')}</p>
+      <LocaleText as="p" ka="პროცედურების ზუსტი ჩამონათვალი და დეტალები განახლდება სალონის მიერ მოწოდებული ინფორმაციით." en="The exact service list and details will be updated with information supplied by the salon." />
+    </div>
+  </header>
+
+  <div class="services-layout">
+    <aside class="category-nav">
+      <p class="eyebrow"><LocaleText ka="კატეგორიები" en="Categories" /></p>
+      {serviceCategories.map((category, index) => (
+        <a href={`#${category.id}`}>
+          <span>0{index + 1}</span>
+          <LocaleText ka={category.title.ka} en={category.title.en} />
+        </a>
+      ))}
+    </aside>
+
+    <div class="service-groups">
+      {serviceCategories.map((category, categoryIndex) => (
+        <section id={category.id} class="service-group">
+          <div class="service-group-title">
+            <span>0{categoryIndex + 1}</span>
+            <LocaleText as="h2" ka={category.title.ka} en={category.title.en} />
+          </div>
+          <div class="service-list">
+            {category.services.map((service) => (
+              <article>
+                <div>
+                  <LocaleText as="h3" ka={service.name.ka} en={service.name.en} />
+                  {service.status === 'coming' && <LocaleText as="span" class="coming-label" ka="მალე" en="Coming soon" />}
+                </div>
+                <LocaleText as="p" ka={service.description.ka} en={service.description.en} />
+                <a href={contact.facebook} target="_blank" rel="noreferrer">
+                  <LocaleText ka="ფასისთვის მოგვწერეთ" en="Ask about pricing" /> ↗
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <section class="contact-band">
+    <LocaleText as="h2" ka="დაგეხმარებით სწორი პროცედურის შერჩევაში." en="We can help you choose the right treatment." />
+    <div class="actions">
+      <a class="button" href={contact.phoneHref}><LocaleText ka="დარეკვა" en="Call" /></a>
+      <a class="button outline" href={contact.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .services-layout {
+    display: grid;
+    width: var(--page);
+    margin: 0 auto;
+    grid-template-columns: 260px 1fr;
+    gap: clamp(50px, 8vw, 130px);
+    padding-bottom: 40px;
+  }
+
+  .category-nav {
+    position: sticky;
+    top: 115px;
+    height: max-content;
+    padding-top: 10px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .category-nav a {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+
+  .category-nav a span {
+    color: var(--muted);
+    font-size: 9px;
+  }
+
+  .category-nav a:hover {
+    color: var(--magenta);
+  }
+
+  .service-group {
+    padding: 10px 0 100px;
+    scroll-margin-top: 100px;
+  }
+
+  .service-group-title {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    align-items: start;
+    margin-bottom: 44px;
+  }
+
+  .service-group-title > span {
+    padding-top: 11px;
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .service-group h2 {
+    margin: 0;
+    font-size: clamp(46px, 6vw, 84px);
+  }
+
+  .service-list {
+    border-top: 1px solid var(--ink);
+  }
+
+  .service-list article {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 180px;
+    gap: 35px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .service-list h3 {
+    display: inline;
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .service-list p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .service-list a {
+    text-align: right;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .service-list a:hover {
+    color: var(--magenta);
+  }
+
+  .coming-label {
+    display: block;
+    width: max-content;
+    margin-top: 10px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--magenta);
+    color: var(--magenta);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .services-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .category-nav {
+      position: static;
+    }
+
+    .service-list article {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .service-list a {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .service-list article {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .service-list a {
+      grid-column: 1;
+    }
+  }
+</style>
