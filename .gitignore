@@ -27,3 +27,11 @@ Desktop.ini
 
 # editor settings
 .vscode/
+
+# old DirectAdmin / WordPress backup — never commit
+dmstyle.ge(OLD)/
+dmstyle.ge/
+
+# local deploy zip
+dmstyle-staging.zip
+*.zip

@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import { branches, contact, serviceCategories } from '../data/site';
 ---
 
-<Layout title="DMS Beauty Center — თბილისი" description="თმის, ფრჩხილისა და სახის მოვლა DMS Beauty Center-ში.">
+<Layout title="DMS Beauty Center — თბილისი" description="თმის, ფრჩხილისა და სახის მოვლა DMS Beauty Center-ში." decor>
   <section class="home-hero">
     <div class="hero-copy">
       <p class="eyebrow">DMS BEAUTY CENTER</p>
@@ -13,7 +13,7 @@ import { branches, contact, serviceCategories } from '../data/site';
       <LocaleText as="p" ka="თმის, ფრჩხილისა და სახის მოვლა თბილისში." en="Hair, nails and beauty care in Tbilisi." />
       <div class="hero-actions">
         <a class="button" href="/services"><LocaleText ka="პროცედურები" en="Services" /></a>
-        <a class="text-link" href="/branches"><LocaleText ka="ფილიალის არჩევა" en="Choose a branch" /> →</a>
+        <a class="text-link branch-cta" href="/branches"><LocaleText ka="ფილიალის არჩევა" en="Choose a branch" /> <span>→</span></a>
       </div>
     </div>
     <figure class="hero-image">
@@ -124,8 +124,8 @@ import { branches, contact, serviceCategories } from '../data/site';
     right: 18px;
     bottom: 16px;
     padding: 6px 9px;
-    background: #111;
-    color: #fff;
+    background: var(--surface-inverse);
+    color: var(--text-inverse);
     font-size: 9px;
     letter-spacing: 0.14em;
   }

@@ -9,29 +9,23 @@ npm install
 npm run dev
 ```
 
-Create a production build:
-
 ```sh
 npm run build
 npm run preview
 ```
 
-## Edit site content
+## Content
 
-- Branches, staff, services and contact details: `src/data/site.ts`
-- Main pages: `src/pages/`
-- Shared layout and navigation: `src/layouts/Layout.astro`
-- Colours, typography and global styles: `src/styles/global.css`
-- Brand images: `public/images/`
+- `src/data/site.ts` — branches, staff, services, contact
+- `src/pages/` — pages
+- `src/layouts/Layout.astro` — layout and navigation
+- `src/styles/global.css` — styles
+- `public/images/` — images
 
-Georgian text is stored in `ka` fields and English text in `en` fields. Georgian is shown by default.
+Georgian (`ka`) is default; English (`en`) via the language switch.
 
-## Deploy to DirectAdmin
+## Deploy
 
-1. Run `npm run build`.
-2. Back up the existing `public_html` directory.
-3. Remove the old WordPress files from `public_html`.
-4. Upload the contents of `dist/` into `public_html`.
-5. Open `https://dmstyle.ge` and check the main pages, language switch and contact links.
+**Staging (GitHub Actions):** push to `main`. Requires repo secrets: `FTP_HOST`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_REMOTE_DIR` (`/domains/dmstyle.ge/public_html/staging/`).
 
-The server does not need Node.js. Only the generated files in `dist/` are deployed.
+**Production (manual):** `npm run build`, then upload `dist/` to `public_html`.

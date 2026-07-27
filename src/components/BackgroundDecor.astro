@@ -1,0 +1,89 @@
+---
+const items = [
+  { text: 'DMS', top: '8%', left: '2%', size: 'clamp(72px, 11vw, 140px)', rotate: -18, tone: 'plum' },
+  { text: 'DO MY STYLE', top: '22%', right: '-2%', size: 'clamp(28px, 4.5vw, 56px)', rotate: 12, tone: 'magenta' },
+  { text: 'DMS BEAUTY CENTER', top: '48%', left: '-4%', size: 'clamp(22px, 3.2vw, 42px)', rotate: -6, tone: 'plum' },
+  { text: 'DMS', top: '38%', right: '6%', size: 'clamp(96px, 14vw, 180px)', rotate: 24, tone: 'magenta' },
+  { text: 'DO MY STYLE', top: '68%', left: '8%', size: 'clamp(32px, 5vw, 64px)', rotate: -14, tone: 'plum' },
+  { text: 'DMS BEAUTY CENTER', top: '78%', right: '4%', size: 'clamp(20px, 2.8vw, 36px)', rotate: 8, tone: 'magenta' },
+];
+---
+
+<div class="background-decor" aria-hidden="true">
+  {items.map((item, index) => (
+    <span
+      class:list={['decor-word', `decor-${index + 1}`, `decor-tone-${item.tone}`]}
+      style={`top:${item.top};${item.left ? `left:${item.left};` : ''}${item.right ? `right:${item.right};` : ''}font-size:${item.size};transform:rotate(${item.rotate}deg);`}
+    >
+      {item.text}
+    </span>
+  ))}
+</div>
+
+<style>
+  .background-decor {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .decor-word {
+    position: absolute;
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    user-select: none;
+    transform-origin: center;
+    filter: blur(3px);
+  }
+
+  .decor-tone-plum {
+    color: color-mix(in srgb, var(--plum) 42%, transparent);
+  }
+
+  .decor-tone-magenta {
+    color: color-mix(in srgb, var(--magenta) 36%, transparent);
+  }
+
+  html[data-theme='dark'] .decor-word {
+    filter: blur(4px);
+  }
+
+  html[data-theme='dark'] .decor-tone-plum {
+    color: color-mix(in srgb, var(--plum) 55%, white 12%);
+  }
+
+  html[data-theme='dark'] .decor-tone-magenta {
+    color: color-mix(in srgb, var(--magenta) 48%, white 8%);
+  }
+
+  @media (max-width: 900px) {
+    .decor-word {
+      filter: blur(2.5px);
+    }
+
+    .decor-3,
+    .decor-6 {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .background-decor {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .background-decor {
+      display: none;
+    }
+  }
+</style>
